@@ -1,7 +1,5 @@
 package io.microsphere.security.spring.boot.web.servlet;
 
-import org.springframework.core.annotation.AnnotationAwareOrderComparator;
-
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -10,10 +8,12 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import static org.springframework.core.annotation.AnnotationAwareOrderComparator.sort;
+
 /**
  * Composite {@link WebSecurityProcessor}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 class WebSecurityProcessors implements WebSecurityProcessor {
@@ -22,7 +22,7 @@ class WebSecurityProcessors implements WebSecurityProcessor {
 
     public WebSecurityProcessors(Collection<WebSecurityProcessor> processors) {
         this.processors = new ArrayList<>(processors);
-        AnnotationAwareOrderComparator.sort(this.processors);
+        sort(this.processors);
     }
 
     @Override

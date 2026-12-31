@@ -12,9 +12,9 @@ import static io.microsphere.constants.PropertyConstants.ENABLED_PROPERTY_NAME;
 import static io.microsphere.security.constants.SecurityConstants.PROPERTY_NAME_PREFIX;
 
 /**
- * A condition annotation to enable Security
+ * A conditional annotation to enable Security
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 @Target({ElementType.TYPE, ElementType.METHOD})
