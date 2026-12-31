@@ -10,7 +10,7 @@ import java.io.IOException;
 /**
  * The {@link WebSecurityProcessor} for Content Security Policy
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ContentSecurityPolicyProcessor implements WebSecurityProcessor {

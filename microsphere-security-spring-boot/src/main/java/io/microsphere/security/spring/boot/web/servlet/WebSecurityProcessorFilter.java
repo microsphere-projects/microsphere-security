@@ -14,7 +14,7 @@ import java.util.Collection;
 /**
  * {@link WebSecurityProcessor} {@link Filter}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class WebSecurityProcessorFilter implements Filter {
@@ -31,7 +31,7 @@ public class WebSecurityProcessorFilter implements Filter {
 
     @Override
     public final void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
-        // Processes the response
+        // Processes the request and response
         processors.process((HttpServletRequest) request, (HttpServletResponse) response);
         chain.doFilter(request, response);
     }
