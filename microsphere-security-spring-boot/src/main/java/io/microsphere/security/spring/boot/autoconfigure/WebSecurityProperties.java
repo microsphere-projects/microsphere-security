@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.security.spring.boot.autoconfigure;
 
 import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
@@ -79,9 +95,12 @@ public class WebSecurityProperties {
         this.cors = cors;
     }
 
+    /**
+     * The base configuration class
+     */
     static class BaseConfig {
 
-        private boolean enabled = false;
+        private boolean enabled;
 
         public boolean isEnabled() {
             return enabled;
@@ -97,13 +116,16 @@ public class WebSecurityProperties {
         }
     }
 
+    /**
+     * The configuration for HTTP Strict Transport Security (HSTS)
+     */
     public static class Hsts extends BaseConfig {
 
-        private int maxAgeInSeconds = 0;
+        private int maxAgeInSeconds;
 
-        private boolean includeSubDomains = false;
+        private boolean includeSubDomains;
 
-        private boolean preload = false;
+        private boolean preload;
 
         public int getMaxAgeInSeconds() {
             return maxAgeInSeconds;
@@ -130,15 +152,21 @@ public class WebSecurityProperties {
         }
     }
 
+    /**
+     * The configuration for Cross-Site Scripting (XSS) protection
+     */
     public static class Xss extends BaseConfig {
-
     }
 
-
+    /**
+     * The configuration for X-Content-Type-Options
+     */
     public static class XContentType extends BaseConfig {
-
     }
 
+    /**
+     * The configuration for X-Frame-Options
+     */
     public static class XFrame extends BaseConfig {
 
         private String option = "DENY";
@@ -162,6 +190,9 @@ public class WebSecurityProperties {
         }
     }
 
+    /**
+     * The configuration for Content Security Policy (CSP)
+     */
     public static class Csp extends BaseConfig {
 
         private String policyDirectives;
@@ -185,6 +216,9 @@ public class WebSecurityProperties {
         }
     }
 
+    /**
+     * The configuration for Cross-Origin Resource Sharing (CORS)
+     */
     public static class Cors extends BaseConfig {
 
         private Map<String, Config> configs = new LinkedHashMap<>();

@@ -27,7 +27,6 @@ import org.springframework.web.bind.annotation.RestController;
 import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
 /**
  * {@link ServletWebSecurityAutoConfiguration} Test
  *
@@ -69,8 +68,7 @@ public class ServletWebSecurityAutoConfigurationTest {
                 .expectHeader().value("X-Content-Type-Options", value -> assertEquals("nosniff", value))
                 .expectHeader().value("X-XSS-Protection", value -> assertEquals("1; mode=block", value))
                 .expectHeader().value("Content-Security-Policy", value -> assertEquals("default-src 'none'; style-src cdn.example.com; report-uri /_/csp-reports", value))
-                .expectHeader().values("Vary", value -> assertEquals(asList("Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"), value))
-        ;
+                .expectHeader().values("Vary", value -> assertEquals(asList("Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"), value));
     }
 
     @RestController

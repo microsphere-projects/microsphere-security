@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.security.spring.boot.autoconfigure.web.servlet;
 
 import io.microsphere.security.spring.boot.annotation.WebSecurityFilter;
@@ -45,7 +61,6 @@ import static org.springframework.boot.autoconfigure.condition.ConditionalOnWebA
 import static org.springframework.boot.autoconfigure.web.servlet.DispatcherServletAutoConfiguration.DEFAULT_DISPATCHER_SERVLET_BEAN_NAME;
 import static org.springframework.core.annotation.AnnotationAwareOrderComparator.sort;
 import static org.springframework.util.StringUtils.hasText;
-
 
 /**
  * Servlet Web Security Auto-Configuration
@@ -104,8 +119,7 @@ public class ServletWebSecurityAutoConfiguration {
     @ConditionalOnProperty(prefix = WEB_SECURITY_CORS_PROPERTY_NAME_PREFIX, name = ENABLED_PROPERTY_NAME)
     public CorsFilter corsFilter(WebSecurityProperties properties) {
         CorsConfigurationSource corsConfigurationSource = buildCorsConfigurationSource(properties);
-        CorsFilter corsFilter = new CorsFilter(corsConfigurationSource);
-        return corsFilter;
+        return new CorsFilter(corsConfigurationSource);
     }
 
     private CorsConfigurationSource buildCorsConfigurationSource(WebSecurityProperties properties) {
@@ -158,7 +172,7 @@ public class ServletWebSecurityAutoConfiguration {
             filter.setAntiClickJackingOption(xFrame.getOption());
             String uri = xFrame.getUri();
             if (hasText(uri)) {
-                filter.setAntiClickJackingUri(xFrame.getUri());
+                filter.setAntiClickJackingUri(uri);
             }
         }
 
@@ -166,6 +180,4 @@ public class ServletWebSecurityAutoConfiguration {
             filter.setBlockContentTypeSniffingEnabled(xContentType.isEnabled());
         }
     }
-
-
 }
